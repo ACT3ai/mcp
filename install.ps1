@@ -55,10 +55,20 @@ Step "Installing act3-mcp (windows-$arch)"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 $dest = Join-Path $InstallDir $binary
 
-# Windows locks a running .exe, so a copy over it fails. Say so usefully.
+# Windows locks a running .exe, so a copy over it fails. But a running .exe CAN be
+# renamed: move the old copy aside first, so an upgrade works while Claude Code is
+# open (the running copy keeps going until Claude Code reconnects the server).
+$old = "$dest.old"
+Remove-Item -Path $old -Force -ErrorAction SilentlyContinue
+if (Test-Path $dest) {
+    try { Move-Item -Path $dest -Destination $old -Force } catch { }
+}
 try {
     Copy-Item -Path $src -Destination $dest -Force
 } catch {
+    if ((Test-Path $old) -and -not (Test-Path $dest)) {
+        Move-Item -Path $old -Destination $dest -Force -ErrorAction SilentlyContinue
+    }
     throw "Could not write $dest`n       If act3-mcp is running (or Claude Code is open), close it and retry."
 }
 
