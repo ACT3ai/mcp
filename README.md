@@ -9,7 +9,23 @@ cinematography, and regenerate video.
 > exterior, seat him when he isn't speaking and have him running when he is."*
 > Claude uses the ACT3 tools to walk the shots and apply the change.
 
-The server runs locally on your machine, authenticates to ACT3 on your behalf,
+## Two ways to connect
+
+**1. By web address, with nothing to install.** In ChatGPT, Claude, Cursor or any other
+app that can add an MCP server, add this address, sign in to ACT3 in the browser and
+press **Allow**:
+
+```
+https://api.act3ai.com/mcp
+```
+
+In Claude Code: `claude mcp add --transport http act3 https://api.act3ai.com/mcp -s user`,
+then `/mcp` to sign in. Disconnect any time in ACT3 under **Settings › API Keys**.
+
+**2. With the program in this repo.** Choose this one when you want ACT3 to read and
+write files on your own disk: scripts, photos, finished videos.
+
+The program runs locally on your machine, authenticates to ACT3 on your behalf,
 and proxies tool calls to the ACT3 backend. New capabilities added to ACT3 show
 up automatically — no upgrade required.
 

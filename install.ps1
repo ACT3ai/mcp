@@ -1,4 +1,4 @@
-# ACT3 MCP server — installer + first-run setup for Windows.
+# ACT3 MCP server - installer + first-run setup for Windows.
 #
 # Picks the prebuilt binary for this machine, puts it on your PATH, then walks
 # the first-run steps for you:
@@ -102,7 +102,7 @@ if ($env:Path -notlike "*$InstallDir*") {
 # never prints the token. We only trigger a browser login when it says no.
 Step "Checking ACT3 sign-in"
 if ($SkipLogin) {
-    Write-Host "skipped (-SkipLogin) — run 'act3-mcp login' later."
+    Write-Host "skipped (-SkipLogin) - run 'act3-mcp login' later."
 } else {
     # act3-mcp logs to stderr even on success; under ErrorActionPreference=Stop,
     # PowerShell 5.1 turns redirected stderr into a terminating error. Relax it
@@ -118,7 +118,7 @@ if ($SkipLogin) {
     }
     $ErrorActionPreference = $prevEAP
     if ($signedIn) {
-        Write-Host "OK already signed in$account — no login needed." -ForegroundColor Green
+        Write-Host "OK already signed in$account - no login needed." -ForegroundColor Green
     } else {
         Write-Host "Not signed in. Opening your browser to approve this computer..."
         Write-Host "(You must already be signed in to ACT3 in that browser.)"
@@ -135,7 +135,7 @@ Step "Connecting to Claude Code"
 if ($SkipClaude) {
     Write-Host "skipped (-SkipClaude)."
 } elseif (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
-    Write-Host "Claude Code CLI ('claude') not found — skipping. When you have it, run:"
+    Write-Host "Claude Code CLI ('claude') not found - skipping. When you have it, run:"
     Write-Host "    claude mcp add act3 -s user -- `"$dest`" serve"
 } else {
     $prevEAP = $ErrorActionPreference
@@ -144,7 +144,7 @@ if ($SkipClaude) {
     $registered = ($LASTEXITCODE -eq 0)
     $ErrorActionPreference = $prevEAP
     if ($registered) {
-        Write-Host "OK 'act3' is already registered with Claude Code — leaving it as is." -ForegroundColor Green
+        Write-Host "OK 'act3' is already registered with Claude Code - leaving it as is." -ForegroundColor Green
         Write-Host "  (To re-register: claude mcp remove act3, then re-run this script.)"
     } else {
         # -s user: register for the whole account, not just the directory this
@@ -154,7 +154,7 @@ if ($SkipClaude) {
         if ($LASTEXITCODE -eq 0) {
             Write-Host "OK registered 'act3' with Claude Code (all projects)" -ForegroundColor Green
         } else {
-            Write-Host "could not register with Claude Code — run by hand:"
+            Write-Host "could not register with Claude Code - run by hand:"
             Write-Host "    claude mcp add act3 -s user -- `"$dest`" serve"
         }
     }
@@ -163,11 +163,11 @@ if ($SkipClaude) {
 # ---- Prove the whole chain works -------------------------------------------
 Step "Final check"
 if ($SkipLogin) {
-    Write-Host "(skipped — not signed in yet)"
+    Write-Host "(skipped - not signed in yet)"
 } else {
     & $dest status
     if ($LASTEXITCODE -ne 0) {
-        throw "Status check failed — see the message above."
+        throw "Status check failed - see the message above."
     }
 }
 
